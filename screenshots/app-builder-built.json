@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "PakFund Screener",
+      "hasCanvas": false,
+      "bodyTextLen": 3616,
+      "bodyTextHash": "0022b08d30a0c01415dc02f2acaccf28341e8b223b950aeb054411bdaf78461f",
+      "bodyTextPrefix": "PakFund Screener · open-end funds from MUFAP Data as of 02 Dec 2",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "PakFund Screener",
+      "hasCanvas": false,
+      "bodyTextLen": 3579,
+      "bodyTextHash": "a9e2c033d2727aa6ee4ae0e1e7022b87921109bcde1e59187625d1189c6e4262",
+      "bodyTextPrefix": "PakFund Screener · open-end funds from MUFAP Data as of 02 Dec 2",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}
