@@ -1101,28 +1101,30 @@ function FundDrawer({
           <Stat label="Management fee" value={formatPlainPct(fund.fee)} />
           <Stat label="Inception" value={fund.inception ?? "—"} />
         </dl>
-        <table className="mt-4 w-full text-sm">
-          <thead>
-            <tr className="text-left text-xs text-subtle">
-              <th className="py-1 font-medium">Window</th>
-              <th className="py-1 font-medium">Total</th>
-              {yieldLike && <th className="py-1 font-medium">Annualized</th>}
-              <th className="py-1 font-medium">{yieldLike ? "Ann. after load" : "After load"}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {PERIODS.map((item) => (
-              <tr key={item.id} className="border-t border-line">
-                <td className="py-2">{item.label}</td>
-                <td className="py-2 tabular-nums">{formatPct(fund.returns[item.id])}</td>
-                {yieldLike && (
-                  <td className="py-2 tabular-nums">{formatPct(primaryReturn(fund, item.id, asOf))}</td>
-                )}
-                <td className="py-2 tabular-nums">{formatPct(afterSaleLoad(fund, item.id, asOf))}</td>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-80 text-sm">
+            <thead>
+              <tr className="text-left text-xs text-subtle">
+                <th className="py-1 pr-3 font-medium">Window</th>
+                <th className="py-1 pr-3 font-medium">Total</th>
+                {yieldLike && <th className="py-1 pr-3 font-medium">Annualized</th>}
+                <th className="py-1 font-medium">{yieldLike ? "Ann. after load" : "After load"}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {PERIODS.map((item) => (
+                <tr key={item.id} className="border-t border-line">
+                  <td className="py-2 pr-3">{item.label}</td>
+                  <td className="py-2 pr-3 tabular-nums">{formatPct(fund.returns[item.id])}</td>
+                  {yieldLike && (
+                    <td className="py-2 pr-3 tabular-nums">{formatPct(primaryReturn(fund, item.id, asOf))}</td>
+                  )}
+                  <td className="py-2 tabular-nums">{formatPct(afterSaleLoad(fund, item.id, asOf))}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <p className="mt-2 text-sm text-muted">
           {yieldLike ? "Annualized" : "Total"} is already net of the expense ratio
           {fund.ter != null ? ` (${formatPlainPct(fund.ter)})` : ""}
